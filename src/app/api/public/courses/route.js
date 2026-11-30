@@ -1,6 +1,10 @@
 import { NextResponse } from "next/server";
 import { supabaseAdmin } from "@/lib/supabase";
 
+// Without this Next.js prerenders the list at build time, so course changes
+// made from the dashboard stay invisible until the next deploy.
+export const dynamic = "force-dynamic";
+
 export async function GET() {
   const { data, error } = await supabaseAdmin
     .from("courses")

@@ -60,7 +60,7 @@ export async function GET(request) {
     return {
       subject_code: s.subject_code,
       subject_name: s.subject_name,
-      theory_marks: s.theory_marks,
+      theory_marks: (s.theory_max > 0 || s.theory_marks > 0) ? s.theory_marks : null,
       theory_max: s.theory_max,
       practical_marks: (s.practical_max > 0 || s.practical_marks > 0) ? s.practical_marks : null,
       practical_max: s.practical_max,
