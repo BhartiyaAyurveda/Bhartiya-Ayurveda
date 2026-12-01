@@ -106,5 +106,6 @@ export async function GET(request) {
       percentage,
       result: finalResult,
     },
+    year_summary: resultInfo.year_summary || null,
   });
 }

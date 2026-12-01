@@ -134,6 +134,57 @@ export async function getResultData(registrationId, targetYear = null, targetSes
 
   const finalResult = anyMissing ? "INCOMPLETE" : anyFail ? "FAIL" : "PASS";
 
+  // Final-year style marksheets also carry the earlier years' totals and a
+  // combined total (e.g. "Ist Year / IInd Year / IIIrd Year / Total").
+  let yearSummary = null;
+  if (studentYear >= 3) {
+    const { data: prevSubs } = await supabaseAdmin
+      .from("course_subjects")
+      .select("id, theory_max, practical_max, ca_max, year_number")
+      .eq("course_name", courseName)
+      .or(`year_number.lt.${studentYear},year_number.is.null`);
+
+    const prevIds = (prevSubs ?? []).map(s => s.id);
+    let prevMarks = [];
+    if (prevIds.length) {
+      const { data: pm } = await supabaseAdmin
+        .from("student_subject_marks")
+        .select("subject_id, theory_marks, practical_marks, ca_marks")
+        .eq("registration_id", registrationId)
+        .in("subject_id", prevIds);
+      prevMarks = pm ?? [];
+    }
+    const prevMarkMap = new Map(prevMarks.map(m => [m.subject_id, m]));
+
+    const perYear = {};
+    for (const s of prevSubs ?? []) {
+      const y = s.year_number ?? 1;
+      const row = (perYear[y] ??= { year: y, max: 0, obtained: 0, subjects: 0, marked: 0 });
+      row.subjects += 1;
+      row.max += (s.theory_max ?? 0) + (s.practical_max ?? 0) + (s.ca_max ?? 0);
+      const m = prevMarkMap.get(s.id);
+      if (m && !(m.theory_marks === null && m.practical_marks === null && m.ca_marks === null)) {
+        row.marked += 1;
+        row.obtained += (m.theory_marks ?? 0) + (m.practical_marks ?? 0) + (m.ca_marks ?? 0);
+      }
+    }
+
+    const years = Object.values(perYear)
+      .filter(r => r.year < studentYear)
+      .sort((a, b) => a.year - b.year)
+      .map(r => ({ year: r.year, max: r.max, obtained: r.marked === r.subjects ? r.obtained : null }));
+    years.push({ year: studentYear, max: grandTotalMax, obtained: anyMissing ? null : grandTotalObtained });
+
+    if (years.length > 1) {
+      const complete = years.every(y => y.obtained !== null);
+      yearSummary = {
+        years,
+        total_max: years.reduce((n, y) => n + y.max, 0),
+        total_obtained: complete ? years.reduce((n, y) => n + y.obtained, 0) : null,
+      };
+    }
+  }
+
   const isPublished = isYearResultPublished(reg, studentYear);
   const yearPublishedAt = meta.published[studentYear] || (isPublished ? reg.result_published_at : null);
 
@@ -156,6 +207,7 @@ export async function getResultData(registrationId, targetYear = null, targetSes
       grand_total_obtained: grandTotalObtained,
       grand_total_max: grandTotalMax,
       final_result: finalResult,
+      year_summary: yearSummary,
       is_published: !!isPublished,
       result_published_at: yearPublishedAt,
     },

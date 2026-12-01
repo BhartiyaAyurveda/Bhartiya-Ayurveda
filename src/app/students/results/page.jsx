@@ -157,6 +157,7 @@ export default function StudentResultsPage() {
             pass: sub.pass,
           };
         }),
+        yearSummary: rJson.year_summary || null,
         grandTotalMax: summary.grand_max,
         grandTotalObt: summary.grand_total,
         percentage: summary.percentage,
@@ -230,6 +231,7 @@ export default function StudentResultsPage() {
               pass: sub.pass,
             };
           }),
+          yearSummary: data.year_summary || null,
           grandTotalMax: summary.grand_max,
           grandTotalObt: summary.grand_total,
           percentage: summary.percentage,
@@ -672,6 +674,37 @@ export default function StudentResultsPage() {
                               </tbody>
                             </table>
                           </div>
+                          {resultData.yearSummary && (
+                            <div className="overflow-x-auto" style={{ borderTop: "1px solid #CBD5E1" }}>
+                              <table className="w-full border-collapse text-center" style={{ fontSize: 11.5 }}>
+                                <thead>
+                                  <tr style={{ background: "#F0E9DC", color: "#0B1E36" }}>
+                                    <th className="py-2 px-3 text-left border-r border-slate-200" style={{ fontSize: 10, textTransform: "uppercase", letterSpacing: "0.06em" }}>Year / वर्ष</th>
+                                    {resultData.yearSummary.years.map((y) => (
+                                      <th key={y.year} className="py-2 px-2 border-r border-slate-200" style={{ fontSize: 10.5 }}>{["", "Ist Year", "IInd Year", "IIIrd Year", "IVth Year"][y.year] || `Year ${y.year}`}</th>
+                                    ))}
+                                    <th className="py-2 px-2 font-extrabold" style={{ fontSize: 10.5 }}>Total</th>
+                                  </tr>
+                                </thead>
+                                <tbody>
+                                  <tr style={{ borderTop: "1px solid #E2E8F0" }}>
+                                    <td className="py-2 px-3 text-left font-bold border-r border-slate-200" style={{ color: "#64748b" }}>Max. Marks</td>
+                                    {resultData.yearSummary.years.map((y) => (
+                                      <td key={y.year} className="py-2 px-2 font-mono border-r border-slate-200" style={{ color: "#64748b", fontWeight: 600 }}>{y.max}</td>
+                                    ))}
+                                    <td className="py-2 px-2 font-mono font-bold" style={{ color: "#64748b" }}>{resultData.yearSummary.total_max}</td>
+                                  </tr>
+                                  <tr style={{ borderTop: "1px solid #E2E8F0" }}>
+                                    <td className="py-2 px-3 text-left font-bold border-r border-slate-200" style={{ color: "#0B1E36" }}>Marks Obt.</td>
+                                    {resultData.yearSummary.years.map((y) => (
+                                      <td key={y.year} className="py-2 px-2 font-mono border-r border-slate-200" style={{ color: "#0B1E36", fontWeight: 700 }}>{y.obtained ?? "—"}</td>
+                                    ))}
+                                    <td className="py-2 px-2 font-mono font-extrabold" style={{ color: "#8C671D", fontSize: 13 }}>{resultData.yearSummary.total_obtained ?? "—"}</td>
+                                  </tr>
+                                </tbody>
+                              </table>
+                            </div>
+                          )}
                         </div>
 
                         {/* ── 5. RESULT SUMMARY ── */}
