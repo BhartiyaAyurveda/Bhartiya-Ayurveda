@@ -13,7 +13,6 @@ export default function sitemap() {
     { url: "/gallery", priority: 0.6, changeFrequency: "monthly" },
     { url: "/contact", priority: 0.7, changeFrequency: "yearly" },
     { url: "/certificate-verification", priority: 0.8, changeFrequency: "monthly" },
-    { url: "/students/login", priority: 0.5, changeFrequency: "yearly" },
     { url: "/announcements", priority: 0.8, changeFrequency: "daily" },
     { url: "/students/results", priority: 0.8, changeFrequency: "weekly" },
     { url: "/students/registration-certificate", priority: 0.6, changeFrequency: "monthly" },

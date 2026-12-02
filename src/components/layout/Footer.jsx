@@ -72,8 +72,7 @@ export default function Footer() {
             <h4 className="text-[15px] font-sans font-bold text-[#0E3320] uppercase tracking-wider">Students &amp; Admissions</h4>
             <ul className="space-y-2.5 text-base sm:text-lg text-[#152118] font-semibold">
               <li><Link href="/admissions/registration-form" className="hover:text-[#8C671D] transition-colors">Registration Form</Link></li>
-              <li><Link href="/students/registration" className="hover:text-[#8C671D] transition-colors">Student Registration</Link></li>
-              <li><Link href="/students/login" className="hover:text-[#8C671D] transition-colors">Student Login</Link></li>
+              <li><Link href="/students/admit-card" className="hover:text-[#8C671D] transition-colors">Admit Card</Link></li>
               <li><Link href="/students/results" className="hover:text-[#8C671D] transition-colors">Examination Results</Link></li>
               <li><Link href="/students/registration-certificate" className="hover:text-[#8C671D] transition-colors">Registration Certificate</Link></li>
               <li><Link href="/students/noc" className="hover:text-[#8C671D] transition-colors">NOC Certificate</Link></li>

@@ -337,12 +337,6 @@ export default function StudentRegistrationPage() {
               </button>
 
               <div className="flex flex-col xs:flex-row items-center gap-2 sm:gap-3 w-full sm:w-auto">
-                <Link
-                  href="/students/login"
-                  className="w-full sm:w-auto text-center inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-[#1A5C38] text-white hover:bg-[#0E3320] font-semibold text-sm transition-colors shadow"
-                >
-                  <span>Go to Student Login</span>
-                                  </Link>
                 <button
                   onClick={resetForm}
                   className="w-full sm:w-auto px-5 py-3 rounded-full border border-[#7A583A]/30 text-[#7A583A] hover:bg-[#FAF8F5] text-sm font-semibold transition-colors text-center"
@@ -366,12 +360,6 @@ export default function StudentRegistrationPage() {
                   Please provide accurate academic & personal information as per your matriculation certificate.
                 </p>
               </div>
-              <Link
-                href="/students/login"
-                className="text-xs sm:text-sm font-semibold text-[#E4BF64] hover:text-white underline inline-flex items-center gap-1 shrink-0"
-              >
-                <span>Already registered? Student Login</span>
-                              </Link>
             </div>
 
             {/* Step Indicator */}
