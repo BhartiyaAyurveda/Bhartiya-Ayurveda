@@ -35,15 +35,15 @@ const TABS = [
 // ── Shared filter bar ──────────────────────────────────────
 function FilterBar({ courses, sessions, selectedCourse, selectedSession, onCourseChange, onSessionChange, showSession = true }) {
   return (
-    <div className="flex flex-wrap gap-3">
+    <div className="flex flex-wrap gap-3 w-full sm:w-auto">
       <select value={selectedCourse} onChange={e => onCourseChange(e.target.value)}
-        className="px-3 py-2 rounded-xl border border-[#DDD1BE] bg-white text-sm text-[#0E3320] focus:outline-none focus:ring-2 focus:ring-[#C59B3F] min-w-[200px]">
+        className="px-3 py-2 rounded-xl border border-[#DDD1BE] bg-white text-sm text-[#0E3320] focus:outline-none focus:ring-2 focus:ring-[#C59B3F] w-full sm:w-auto sm:min-w-[200px] max-w-full">
         <option value="">— All Courses —</option>
         {courses.map(c => <option key={c.id} value={c.course_name}>{c.course_name}</option>)}
       </select>
       {showSession && (
         <select value={selectedSession} onChange={e => onSessionChange(e.target.value)}
-          className="px-3 py-2 rounded-xl border border-[#DDD1BE] bg-white text-sm text-[#0E3320] focus:outline-none focus:ring-2 focus:ring-[#C59B3F] min-w-[200px]">
+          className="px-3 py-2 rounded-xl border border-[#DDD1BE] bg-white text-sm text-[#0E3320] focus:outline-none focus:ring-2 focus:ring-[#C59B3F] w-full sm:w-auto sm:min-w-[200px] max-w-full">
           <option value="">— Select Session —</option>
           {sessions.map(s => <option key={s.id} value={s.id}>{s.session_label || s.session_name || s.id}</option>)}
         </select>
@@ -253,9 +253,9 @@ function SubjectsTab({
         <FilterBar courses={courses} sessions={[]} selectedCourse={selectedCourse} selectedSession="" onCourseChange={setSelectedCourse} onSessionChange={() => {}} showSession={false} />
 
         {selectedCourse && (
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-2 w-full sm:w-auto">
             <span className="text-xs font-bold uppercase tracking-wider text-[#5C8261]">Year:</span>
-            <div className="inline-flex rounded-xl bg-[#FAF8F5] p-1 border border-[#DDD1BE]">
+            <div className="flex flex-1 sm:flex-none sm:inline-flex rounded-xl bg-[#FAF8F5] p-1 border border-[#DDD1BE]">
               {[
                 { yr: "1", label: "1st Year", icon: GraduationCap },
                 { yr: "2", label: "2nd Year", icon: Sparkles },
@@ -266,14 +266,14 @@ function SubjectsTab({
                   key={yr}
                   type="button"
                   onClick={() => handleYearChange(yr)}
-                  className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition-all ${
+                  className={`flex-1 sm:flex-none justify-center flex items-center gap-1.5 px-2 sm:px-3 py-1.5 rounded-lg text-xs font-bold whitespace-nowrap transition-all ${
                     selectedYear === yr
                       ? "bg-[#0E3320] text-white shadow-sm"
                       : "text-[#5C8261] hover:text-[#0E3320] hover:bg-white/60"
                   }`}
                 >
-                  <Icon className="w-3.5 h-3.5" />
-                  {label}
+                  <Icon className="w-3.5 h-3.5 hidden sm:block" />
+                  <span>{label.replace(" Year", "")}<span className="hidden sm:inline"> Year</span></span>
                 </button>
               ))}
             </div>
@@ -308,7 +308,44 @@ function SubjectsTab({
             ) : subjects.length === 0 ? (
               <div className="text-center py-10 text-[#5C8261] text-sm">No subjects defined yet for {YEAR_LABELS[selectedYear] || "1st Year"}.</div>
             ) : (
-              <div className="overflow-x-auto"><table className="w-full min-w-[640px] text-xs">
+              <>
+              {/* Phones: one card per subject */}
+              <div className="sm:hidden divide-y divide-[#F2EDE4]">
+                {subjects.map(s => editingId === s.id ? (
+                  <div key={s.id} className="p-3 space-y-2 bg-[#FAF8F5]">
+                    <div><label className="text-[10px] font-bold text-[#5C8261] uppercase">Subject Name</label><input value={editForm.subject_name || ""} onChange={e => setEditForm(f => ({ ...f, subject_name: e.target.value }))} className={inputCls} /></div>
+                    <div className="grid grid-cols-2 gap-2">
+                      <div><label className="text-[10px] font-bold text-[#5C8261] uppercase">Code</label><input value={editForm.subject_code || ""} onChange={e => setEditForm(f => ({ ...f, subject_code: e.target.value }))} className={inputCls} /></div>
+                      <div><label className="text-[10px] font-bold text-[#5C8261] uppercase">Theory Max</label><input type="number" value={editForm.theory_max ?? ""} onChange={e => setEditForm(f => ({ ...f, theory_max: +e.target.value }))} className={inputCls} /></div>
+                      <div><label className="text-[10px] font-bold text-[#5C8261] uppercase">Practical Max</label><input type="number" value={editForm.practical_max ?? ""} onChange={e => setEditForm(f => ({ ...f, practical_max: +e.target.value }))} className={inputCls} /></div>
+                      <div><label className="text-[10px] font-bold text-[#5C8261] uppercase">CA Max</label><input type="number" value={editForm.ca_max ?? ""} onChange={e => setEditForm(f => ({ ...f, ca_max: +e.target.value }))} className={inputCls} /></div>
+                    </div>
+                    <div className="flex items-center justify-end gap-2 pt-1">
+                      <button onClick={() => setEditingId(null)} className="px-3 py-1.5 rounded-lg bg-[#F2EDE4] text-[#0E3320] text-xs font-bold">Cancel</button>
+                      <button onClick={() => handleEdit(s.id)} disabled={saving} className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-[#0E3320] text-white text-xs font-bold disabled:opacity-60"><Save className="w-3 h-3" />Save</button>
+                    </div>
+                  </div>
+                ) : (
+                  <div key={s.id} className="p-3 flex items-start gap-3">
+                    <div className="min-w-0 flex-1">
+                      <p className="text-sm font-semibold text-[#0E3320] [overflow-wrap:anywhere]">{s.subject_name}</p>
+                      <p className="text-[11px] font-mono text-[#5C8261] mt-0.5">{s.subject_code || "—"}</p>
+                      <div className="mt-1.5 flex flex-wrap gap-1.5">
+                        <span className="px-2 py-0.5 rounded-md bg-[#F2EDE4] text-[10px] font-bold text-[#0E3320]">Theory {s.theory_max}</span>
+                        <span className="px-2 py-0.5 rounded-md bg-[#F2EDE4] text-[10px] font-bold text-[#0E3320]">Practical {s.practical_max}</span>
+                        <span className="px-2 py-0.5 rounded-md bg-[#F2EDE4] text-[10px] font-bold text-[#0E3320]">CA {s.ca_max}</span>
+                      </div>
+                    </div>
+                    <div className="flex items-center gap-1 shrink-0">
+                      <button onClick={() => { setEditingId(s.id); setEditForm({ subject_name: s.subject_name, subject_code: s.subject_code, theory_max: s.theory_max, practical_max: s.practical_max, ca_max: s.ca_max }); }} className="p-2 rounded-lg hover:bg-[#F2EDE4] text-[#5C8261] hover:text-[#0E3320]" aria-label="Edit subject"><Pencil className="w-4 h-4" /></button>
+                      <button onClick={() => handleDelete(s.id)} className="p-2 rounded-lg hover:bg-red-50 text-[#5C8261] hover:text-red-600" aria-label="Delete subject"><Trash2 className="w-4 h-4" /></button>
+                    </div>
+                  </div>
+                ))}
+              </div>
+
+              {/* Tablet / desktop: table */}
+              <div className="hidden sm:block overflow-x-auto"><table className="w-full min-w-[640px] text-xs">
                 <thead className="border-b border-[#DDD1BE] bg-[#FAF8F5]">
                   <tr>
                     <th className="px-4 py-2.5 text-left font-bold text-[#0E3320] uppercase">Subject</th>
@@ -355,6 +392,7 @@ function SubjectsTab({
                   ))}
                 </tbody>
               </table></div>
+              </>
             )}
           </div>
         </>
@@ -448,9 +486,9 @@ function DatesheetTab({
         <FilterBar courses={courses} sessions={sessions} selectedCourse={selectedCourse} selectedSession={selectedSession} onCourseChange={setSelectedCourse} onSessionChange={setSelectedSession} />
 
         {selectedCourse && selectedSession && (
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-2 w-full sm:w-auto">
             <span className="text-xs font-bold uppercase tracking-wider text-[#5C8261]">Year:</span>
-            <div className="inline-flex rounded-xl bg-[#FAF8F5] p-1 border border-[#DDD1BE]">
+            <div className="flex flex-1 sm:flex-none sm:inline-flex rounded-xl bg-[#FAF8F5] p-1 border border-[#DDD1BE]">
               {[
                 { yr: "1", label: "1st Year", icon: GraduationCap },
                 { yr: "2", label: "2nd Year", icon: Sparkles },
@@ -461,14 +499,14 @@ function DatesheetTab({
                   key={yr}
                   type="button"
                   onClick={() => handleYearChange(yr)}
-                  className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition-all ${
+                  className={`flex-1 sm:flex-none justify-center flex items-center gap-1.5 px-2 sm:px-3 py-1.5 rounded-lg text-xs font-bold whitespace-nowrap transition-all ${
                     selectedYear === yr
                       ? "bg-[#0E3320] text-white shadow-sm"
                       : "text-[#5C8261] hover:text-[#0E3320] hover:bg-white/60"
                   }`}
                 >
-                  <Icon className="w-3.5 h-3.5" />
-                  {label}
+                  <Icon className="w-3.5 h-3.5 hidden sm:block" />
+                  <span>{label.replace(" Year", "")}<span className="hidden sm:inline"> Year</span></span>
                 </button>
               ))}
             </div>
@@ -1383,7 +1421,17 @@ function ResultsTab({
         <div className="bg-white rounded-xl border border-[#DDD1BE] overflow-hidden">
           <div className="bg-[#F2EDE4] px-4 py-2.5 border-b border-[#DDD1BE] flex items-center justify-between">
             <p className="text-xs font-bold text-[#0E3320] uppercase">Students with Admit Cards ({filteredStudents.length})</p>
-            <button onClick={load} className="p-1.5 rounded-lg hover:bg-[#DDD1BE]"><RefreshCw className={`w-3.5 h-3.5 text-[#5C8261] ${loading ? "animate-spin" : ""}`} /></button>
+            <div className="flex items-center gap-2">
+              <a
+                href={`/super-admin/dashboard/results/bulk?exam_session_id=${encodeURIComponent(selectedSession)}${selectedCourse ? `&course_name=${encodeURIComponent(selectedCourse.trim())}` : ""}`}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#0E3320] hover:bg-[#15482D] text-white text-[11px] font-bold transition-colors"
+              >
+                <Printer className="w-3.5 h-3.5" /> Generate Results
+              </a>
+              <button onClick={load} className="p-1.5 rounded-lg hover:bg-[#DDD1BE]"><RefreshCw className={`w-3.5 h-3.5 text-[#5C8261] ${loading ? "animate-spin" : ""}`} /></button>
+            </div>
           </div>
           {loading ? (
             <div className="flex items-center justify-center py-10"><RefreshCw className="w-5 h-5 animate-spin text-[#C59B3F]" /></div>
@@ -1420,6 +1468,10 @@ function ResultsTab({
                           className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#0E3320] text-white text-[10px] font-bold hover:bg-[#15482D]">
                           <Pencil className="w-3 h-3" />Enter Marks
                         </button>
+                        <a href={`/super-admin/dashboard/results/${s.id}${s.target_year ? `?year=${s.target_year}` : ""}`} target="_blank" rel="noreferrer"
+                          className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#F2EDE4] text-[#0E3320] text-[10px] font-bold hover:bg-[#DDD1BE]">
+                          <Printer className="w-3 h-3" />Download
+                        </a>
                         {s.result_published_at ? (
                           <button onClick={() => handlePublish(s, false)} disabled={publishing === s.id} className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-red-50 text-red-700 text-[10px] font-bold hover:bg-red-100 disabled:opacity-60">
                             Unpublish
@@ -1622,12 +1674,12 @@ export default function ExamManagementPage() {
       </div>
 
       {/* Tab bar */}
-      <div className="flex gap-1 bg-[#F2EDE4] rounded-xl p-1">
+      <div className="flex gap-1 bg-[#F2EDE4] rounded-xl p-1 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
         {TABS.map((t) => (
           <button
             key={t.id}
             onClick={() => setActiveTab(t.id)}
-            className={`flex-1 flex items-center justify-center gap-1.5 py-2 rounded-lg text-xs font-bold transition-all ${
+            className={`flex-1 shrink-0 whitespace-nowrap flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg text-xs font-bold transition-all ${
               activeTab === t.id ? "bg-white text-[#0E3320] shadow-sm" : "text-[#5C8261] hover:text-[#0E3320]"
             }`}
           >

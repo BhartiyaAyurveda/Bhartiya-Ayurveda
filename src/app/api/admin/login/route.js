@@ -27,8 +27,10 @@ export async function POST(request) {
       return NextResponse.json({ error: "Invalid credentials." }, { status: 401 });
     }
 
-    // If admin has an email, use OTP 2FA
-    if (admin.email) {
+    // If admin has an email, use OTP 2FA.
+    // Skipped only under `next dev` (NODE_ENV=development) so local testing doesn't need the email OTP;
+    // every deployed build (NODE_ENV=production) still enforces it.
+    if (admin.email && process.env.NODE_ENV === "production") {
       const otpResult = await requestOtp(admin.email, "admin_login");
       if (!otpResult.success) {
         return NextResponse.json({ error: otpResult.error }, { status: 500 });

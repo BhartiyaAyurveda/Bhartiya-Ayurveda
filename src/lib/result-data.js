@@ -15,7 +15,7 @@ function computeGrade(pct) {
 export async function getResultData(registrationId, targetYear = null, targetSessionId = null) {
   const { data: reg, error: regError } = await supabaseAdmin
     .from("student_registrations")
-    .select("id, enrollment_no, roll_no, roll_no_2nd_year, roll_no_3rd_year, roll_no_4th_year, candidate_name, father_name, mother_name, dob, course_id, photo_url, status, admit_card_generated_at, exam_session_id, college_id, session_label, academic_session, colleges(college_name, username), courses(course_name), result_published_at")
+    .select("id, enrollment_no, roll_no, roll_no_2nd_year, roll_no_3rd_year, roll_no_4th_year, candidate_name, father_name, mother_name, dob, course_id, photo_url, status, admit_card_generated_at, exam_session_id, college_id, session_label, academic_session, colleges(college_name, username, city), courses(course_name), result_published_at")
     .eq("id", registrationId)
     .single();
 
@@ -203,6 +203,7 @@ export async function getResultData(registrationId, targetYear = null, targetSes
       student_year: studentYear,
       center_name: centerName,
       center_code: centerCode,
+      center_city: college?.city || "",
       subjects,
       grand_total_obtained: grandTotalObtained,
       grand_total_max: grandTotalMax,
