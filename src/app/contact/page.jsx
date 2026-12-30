@@ -22,6 +22,10 @@ import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import ConsultationModal from "@/components/ui/ConsultationModal";
 import GuidanceBoxes from "@/components/ui/GuidanceBoxes";
+import WhatsAppIcon from "@/components/ui/WhatsAppIcon";
+import { COUNSELOR } from "@/data/counselor";
+
+const COUNSELOR_WHATSAPP_URL = `https://wa.me/${COUNSELOR.whatsapp.replace(/\D/g, "")}`;
 
 const QUERY_TYPES = [
   "Course & Program Inquiry / पाठ्यक्रम जानकारी",
@@ -192,6 +196,36 @@ export default function ContactPage() {
               </div>
             );
           })}
+        </div>
+      </section>
+
+      {/* ── Counselor ── */}
+      <section id="counselor" className="py-12 md:py-14 px-4 md:px-8 bg-white border-b border-[#EBE2D4] scroll-mt-24">
+        <div className="max-w-4xl mx-auto space-y-8">
+          <div className="text-center space-y-2">
+            <h2 className="text-2xl sm:text-3xl font-devanagari font-bold text-[#0E3320]">हमारी परामर्शदाता से बात करें</h2>
+            <div className="text-lg sm:text-xl font-bold text-[#15482D]">Talk to Our Counselor</div>
+          </div>
+          <div className="bg-[#FAF8F5] rounded-3xl p-6 sm:p-8 border border-[#E4DAC9] shadow-sm flex flex-col sm:flex-row items-center gap-6 sm:gap-8 text-center sm:text-left">
+            <img src={COUNSELOR.img} alt={`${COUNSELOR.name}, ${COUNSELOR.role}`} width={176} height={176}
+              className="w-44 h-44 rounded-full object-cover border-2 border-[#C59B3F] shadow-sm shrink-0" />
+            <div className="space-y-2">
+              <h3 className="font-bold text-2xl text-[#0E3320]">{COUNSELOR.name}</h3>
+              <div className="font-devanagari text-lg font-bold text-[#15482D]">{COUNSELOR.nameHi}</div>
+              <p className="text-base text-[#8C671D] font-bold">
+                {COUNSELOR.role} / <span className="font-devanagari">{COUNSELOR.roleHi}</span>
+              </p>
+              <p className="text-sm text-[#52725D] leading-relaxed">
+                For guidance on courses and admissions, message our counselor directly on WhatsApp.
+              </p>
+              <a href={COUNSELOR_WHATSAPP_URL} target="_blank" rel="noopener noreferrer"
+                aria-label={`Chat with ${COUNSELOR.name} on WhatsApp at ${COUNSELOR.whatsapp}`}
+                className="!mt-4 inline-flex items-center gap-3 px-6 py-3 rounded-full bg-[#25D366] hover:bg-[#1FBD5A] text-[#071F13] text-lg font-bold shadow-sm transition-colors">
+                <WhatsAppIcon className="w-7 h-7 text-white shrink-0" />
+                <span className="whitespace-nowrap">{COUNSELOR.whatsapp}</span>
+              </a>
+            </div>
+          </div>
         </div>
       </section>
 
