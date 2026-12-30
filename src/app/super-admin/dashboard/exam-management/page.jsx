@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect, useCallback } from "react";
+import { withoutRetiredCourses } from "@/lib/retired-courses";
 import { useRouter } from "next/navigation";
 import {
   BookOpen, Calendar, Hash, BarChart2, Plus, Trash2, Pencil,
@@ -33,6 +34,15 @@ const TABS = [
 ];
 
 // ── Shared filter bar ──────────────────────────────────────
+// DNYS is listed first; retired course names are left out.
+const PRIMARY_DNYS = "Diploma in Naturopathy & Yogic Science (DNYS)";
+
+function dropdownCourses(courses) {
+  const isPrimary = (c) => (c.course_name || "").trim() === PRIMARY_DNYS;
+  const visible = withoutRetiredCourses(courses);
+  return [...visible.filter(isPrimary), ...visible.filter((c) => !isPrimary(c))];
+}
+
 function FilterBar({ courses, sessions, selectedCourse, selectedSession, onCourseChange, onSessionChange, showSession = true }) {
   return (
     <div className="flex flex-wrap gap-3 w-full sm:w-auto">
@@ -1648,7 +1658,7 @@ export default function ExamManagementPage() {
     fetch("/api/admin/courses")
       .then((r) => r.json())
       .then((j) => {
-        const list = j.data || [];
+        const list = dropdownCourses(j.data || []);
         setCourses(list);
         if (list.length > 0) {
           setSelectedCourse((prev) => prev || list[0].course_name);

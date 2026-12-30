@@ -8,6 +8,7 @@ import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import ConsultationModal from "@/components/ui/ConsultationModal";
 import { DEFAULT_ABOUT } from "@/lib/about-defaults";
+import { COUNSELOR } from "@/data/counselor";
 
 const ICON_MAP = { ShieldCheck, BookOpen, Compass, Heart, Leaf, Sun, Award, Flower2 };
 
@@ -234,7 +235,32 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* 8. Acharyas */}
+      {/* 8. Counselor */}
+      <section id="counselor" className="py-16 md:py-20 px-4 md:px-8 bg-white border-b border-[#EBE2D4] scroll-mt-24">
+        <div className="max-w-7xl mx-auto space-y-10">
+          <div className="text-center max-w-2xl mx-auto space-y-3">
+            <h2 className="text-2xl sm:text-3xl lg:text-4xl font-devanagari font-bold text-[#0E3320]">हमारी परामर्शदाता</h2>
+            <div className="text-xl sm:text-2xl font-sans font-bold text-[#15482D]">Meet Our Counselor</div>
+          </div>
+          <div className="max-w-2xl mx-auto bg-[#FAF8F5] rounded-3xl p-6 sm:p-8 border border-[#E4DAC9] shadow-sm flex flex-col sm:flex-row items-center gap-6 sm:gap-8 text-center sm:text-left">
+            <img src={COUNSELOR.img} alt={`${COUNSELOR.name}, ${COUNSELOR.role}`} width={176} height={176}
+              className="w-44 h-44 rounded-full object-cover border-2 border-[#C59B3F] shadow-sm shrink-0" />
+            <div className="space-y-2">
+              <h3 className="font-sans font-bold text-2xl text-[#0E3320]">{COUNSELOR.name}</h3>
+              <div className="font-devanagari text-lg font-bold text-[#15482D]">{COUNSELOR.nameHi}</div>
+              <p className="text-base text-[#8C671D] font-bold">
+                {COUNSELOR.role} / <span className="font-devanagari">{COUNSELOR.roleHi}</span>
+              </p>
+              <button onClick={() => setIsConsultationOpen(true)}
+                className="mt-3 px-6 py-2.5 rounded-full bg-[#0E3320] hover:bg-[#071F13] text-white text-base font-semibold shadow-sm transition-colors">
+                Book an Appointment
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 9. Acharyas */}
       <section className="py-16 md:py-20 px-4 md:px-8 bg-[#FAF8F5] border-b border-[#EBE2D4]">
         <div className="max-w-7xl mx-auto space-y-12">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
@@ -267,7 +293,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* 9. CTA */}
+      {/* 10. CTA */}
       <section className="relative bg-[#071F13] text-white py-16 px-4 md:px-8 overflow-hidden">
         <div className="absolute inset-0 z-0">
           <img src="/images/cta/cta-landscape.jpg" alt="Himalayan Mountains" className="w-full h-full object-cover opacity-60" />

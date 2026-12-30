@@ -21,6 +21,7 @@ import TopBar from "@/components/layout/TopBar";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import ConsultationModal from "@/components/ui/ConsultationModal";
+import GuidanceBoxes from "@/components/ui/GuidanceBoxes";
 
 const QUERY_TYPES = [
   "Course & Program Inquiry / पाठ्यक्रम जानकारी",
@@ -168,6 +169,7 @@ export default function ContactPage() {
           <p className="max-w-2xl mx-auto text-sm sm:text-base text-[#CBD8CB] leading-relaxed">
             For admission inquiries, examination queries, affiliation requests, or any other assistance — our team is here to help.
           </p>
+          <GuidanceBoxes className="pt-6" />
         </div>
       </section>
 

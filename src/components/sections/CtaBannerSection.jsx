@@ -1,6 +1,7 @@
 "use client";
 
 import Reveal from "@/components/ui/Reveal";
+import GuidanceBoxes from "@/components/ui/GuidanceBoxes";
 import { useSiteSettings } from "@/context/SiteSettingsContext";
 
 export default function CtaBannerSection({ onOpenConsultation }) {
@@ -60,6 +61,8 @@ export default function CtaBannerSection({ onOpenConsultation }) {
           </div>
 
         </div>
+
+        <GuidanceBoxes className="mt-10" />
       </div>
     </section>
   );

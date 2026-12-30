@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { requireCollege } from "@/lib/auth";
 import { supabaseAdmin } from "@/lib/supabase";
+import { withoutRetiredCourses } from "@/lib/retired-courses";
 
 export async function GET(request) {
   const session = await requireCollege(request);
@@ -12,5 +13,5 @@ export async function GET(request) {
     .order("course_name");
 
   if (error) return NextResponse.json({ error: error.message }, { status: 500 });
-  return NextResponse.json({ ok: true, data });
+  return NextResponse.json({ ok: true, data: withoutRetiredCourses(data) });
 }

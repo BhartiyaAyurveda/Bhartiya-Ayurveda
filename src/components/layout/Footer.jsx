@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { MapPin, Phone, Mail, Twitter, Instagram, Youtube, Linkedin, Facebook, MessageCircle, Send, Share2 } from "lucide-react";
 import { useSiteSettings } from "@/context/SiteSettingsContext";
+import { COUNSELOR } from "@/data/counselor";
 
 const SOCIAL_ICONS = {
   twitter:   <Twitter   className="w-3.5 h-3.5" />,
@@ -52,6 +53,16 @@ export default function Footer() {
                 Healthy People • Harmonious Society • Diverse Tomorrow
               </p>
             </div>
+            <Link href="/about#counselor" className="flex items-center gap-3.5 p-3.5 bg-white rounded-2xl border border-[#E4DAC9] hover:border-[#C59B3F] max-w-sm shadow-sm transition-colors">
+              <Image src={COUNSELOR.img} alt={`${COUNSELOR.name}, ${COUNSELOR.role}`} width={64} height={64}
+                className="w-16 h-16 rounded-full object-cover border-2 border-[#D5C7B7] shrink-0" />
+              <span className="min-w-0">
+                <span className="block text-base font-bold text-[#0E3320] leading-tight">{COUNSELOR.name}</span>
+                <span className="block text-sm text-[#8C671D] font-semibold mt-0.5">
+                  {COUNSELOR.role} / <span className="font-devanagari">{COUNSELOR.roleHi}</span>
+                </span>
+              </span>
+            </Link>
           </div>
 
           {/* Quick Links */}

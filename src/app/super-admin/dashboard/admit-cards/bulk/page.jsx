@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect, Suspense } from "react";
+import { withoutRetiredCourses } from "@/lib/retired-courses";
 import { useRouter, useSearchParams } from "next/navigation";
 import {
   Printer, RefreshCw, AlertTriangle, CheckCircle2,
@@ -28,7 +29,7 @@ function BulkAdmitCardContent() {
 
   useEffect(() => {
     fetch("/api/admin/exam-sessions").then(r => r.json()).then(j => setSessions(j.data || []));
-    fetch("/api/admin/courses").then(r => r.json()).then(j => setCourses((j.data || []).map(c => (c.course_name || "").trim()).filter(Boolean)));
+    fetch("/api/admin/courses").then(r => r.json()).then(j => setCourses(withoutRetiredCourses(j.data).map(c => (c.course_name || "").trim()).filter(Boolean)));
   }, []);
 
   useEffect(() => {

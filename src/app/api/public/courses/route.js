@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { supabaseAdmin } from "@/lib/supabase";
+import { withoutRetiredCourses } from "@/lib/retired-courses";
 
 // Without this Next.js prerenders the list at build time, so course changes
 // made from the dashboard stay invisible until the next deploy.
@@ -13,5 +14,5 @@ export async function GET() {
     .limit(1000);
 
   if (error) return NextResponse.json({ error: error.message }, { status: 500 });
-  return NextResponse.json({ ok: true, data });
+  return NextResponse.json({ ok: true, data: withoutRetiredCourses(data) });
 }
